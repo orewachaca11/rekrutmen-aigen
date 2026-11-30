@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Seleksi & Perankingan SAW - PT Aigen Global Teknologi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#0f172a',
+            },
+            accent: {
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    /* Custom Scrollbar for Figma cleanliness */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+<div class="flex h-screen bg-slate-50 overflow-hidden">
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col shrink-0 border-r border-slate-800">
+    <div class="h-16 flex items-center px-6 gap-3 border-b border-slate-800 bg-slate-950">
+      <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-extrabold text-sm shadow-md">
+        <i class="fa-solid fa-shapes"></i>
+      </div>
+      <div>
+        <h1 class="text-sm font-bold text-white tracking-wide leading-none">PT. AIGEN</h1>
+        <span class="text-[10px] text-slate-400 font-medium tracking-wider">SPK REKRUTMEN</span>
+      </div>
+    </div>
+    <div class="p-3 space-y-1">
+      <a href="02_dashboard_admin.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 font-medium text-xs">
+        <i class="fa-solid fa-gauge-high w-4 text-center"></i> Dashboard
+      </a>
+      <a href="03_data_peserta.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 font-medium text-xs">
+        <i class="fa-solid fa-users w-4 text-center"></i> Data Peserta (30)
+      </a>
+      <a href="04_penilaian_penguji.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 font-medium text-xs">
+        <i class="fa-solid fa-pen-ruler w-4 text-center"></i> Penilaian Teknis
+      </a>
+      <a href="05_hasil_ranking_saw.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-amber-500 text-slate-900 font-bold text-xs shadow-sm">
+        <i class="fa-solid fa-trophy w-4 text-center"></i> Hasil Seleksi SAW (Final)
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <header class="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between shrink-0">
+      <div>
+        <h2 class="text-lg font-bold text-slate-800">Hasil Evaluasi & Perankingan SAW</h2>
+        <p class="text-xs text-slate-400">Hasil perankingan akumulasi skor terbobot 30 kandidat (Kuota 10 orang)</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="px-4 py-2 border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-2">
+          <i class="fa-solid fa-file-pdf text-rose-600"></i> Cetak SK Kelulusan
+        </button>
+        <button class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i> Publikasikan Pengumuman
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-8 space-y-6">
+      <!-- SAW Math Formula Strip -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center font-bold">
+            ∑
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-slate-800">Formula Nilai Preferensi SAW: V_i = ∑ (w_j * r_ij)</h4>
+            <p class="text-[11px] text-slate-400">Normalisasi: r_ij = x_ij / max(x_ij) [Benefit] | r_ij = min(x_ij) / x_ij [Cost]</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <span class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl border border-slate-200 font-semibold">
+            Ambang Lolos: <strong class="text-brand-700">V ≥ 0.7000</strong>
+          </span>
+          <span class="bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-xl border border-emerald-200 font-semibold">
+            Kuota: <strong class="text-emerald-700">10 Kandidat</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- Ranking Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="bg-slate-50 text-slate-600 uppercase tracking-wider font-bold border-b border-slate-200">
+              <th class="py-3.5 px-4 w-16 text-center">Rank</th>
+              <th class="py-3.5 px-4">Nama Kandidat & ID</th>
+              <th class="py-3.5 px-3 text-center">C1 (20%)</th>
+              <th class="py-3.5 px-3 text-center">C2 (20%)</th>
+              <th class="py-3.5 px-3 text-center">C3 (15%)</th>
+              <th class="py-3.5 px-3 text-center">C4 (15%)</th>
+              <th class="py-3.5 px-3 text-center">C5 (10%)</th>
+              <th class="py-3.5 px-3 text-center">C6 (10%)</th>
+              <th class="py-3.5 px-3 text-center">C7 (10%)</th>
+              <th class="py-3.5 px-4 text-center font-extrabold text-brand-900 bg-brand-50/50">Skor Akhir (Vi)</th>
+              <th class="py-3.5 px-4 text-center">Status Keputusan</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+            <!-- Row 1 -->
+            <tr class="bg-amber-50/30 hover:bg-amber-50/60 transition">
+              <td class="py-3 px-4 text-center">
+                <span class="w-7 h-7 inline-flex items-center justify-center rounded-full bg-amber-400 text-slate-950 font-black text-xs shadow-sm">1</span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="font-bold text-slate-900">Irfan Kusuma</div>
+                <div class="text-[10px] text-slate-400 font-mono">P-01 • ITB</div>
+              </td>
+              <td class="py-3 px-3 text-center">0.9000</td>
+              <td class="py-3 px-3 text-center">0.8500</td>
+              <td class="py-3 px-3 text-center">0.8800</td>
+              <td class="py-3 px-3 text-center">0.9200</td>
+              <td class="py-3 px-3 text-center">0.8000</td>
+              <td class="py-3 px-3 text-center">0.8500</td>
+              <td class="py-3 px-3 text-center">0.7500</td>
+              <td class="py-3 px-4 text-center font-black text-brand-800 text-sm bg-brand-50/70">0.8500</td>
+              <td class="py-3 px-4 text-center">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black tracking-wide">
+                  <i class="fa-solid fa-check"></i> LOLOS SELEKSI
+                </span>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr class="bg-slate-50/50 hover:bg-slate-100/60 transition">
+              <td class="py-3 px-4 text-center">
+                <span class="w-7 h-7 inline-flex items-center justify-center rounded-full bg-slate-300 text-slate-800 font-black text-xs shadow-sm">2</span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="font-bold text-slate-900">Dewi Lestari</div>
+                <div class="text-[10px] text-slate-400 font-mono">P-02 • UI</div>
+              </td>
+              <td class="py-3 px-3 text-center">0.8800</td>
+              <td class="py-3 px-3 text-center">0.8200</td>
+              <td class="py-3 px-3 text-center">0.8500</td>
+              <td class="py-3 px-3 text-center">0.9000</td>
+              <td class="py-3 px-3 text-center">0.8500</td>
+              <td class="py-3 px-3 text-center">0.8000</td>
+              <td class="py-3 px-3 text-center">0.7200</td>
+              <td class="py-3 px-4 text-center font-black text-brand-800 text-sm bg-brand-50/70">0.8350</td>
+              <td class="py-3 px-4 text-center">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black tracking-wide">
+                  <i class="fa-solid fa-check"></i> LOLOS SELEKSI
+                </span>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr class="bg-amber-100/20 hover:bg-amber-100/40 transition">
+              <td class="py-3 px-4 text-center">
+                <span class="w-7 h-7 inline-flex items-center justify-center rounded-full bg-amber-600/30 text-amber-900 font-black text-xs shadow-sm">3</span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="font-bold text-slate-900">Budi Santoso</div>
+                <div class="text-[10px] text-slate-400 font-mono">P-03 • UGM</div>
+              </td>
+              <td class="py-3 px-3 text-center">0.8500</td>
+              <td class="py-3 px-3 text-center">0.8000</td>
+              <td class="py-3 px-3 text-center">0.8200</td>
+              <td class="py-3 px-3 text-center">0.8800</td>
+              <td class="py-3 px-3 text-center">0.7800</td>
+              <td class="py-3 px-3 text-center">0.8000</td>
+              <td class="py-3 px-3 text-center">0.7000</td>
+              <td class="py-3 px-4 text-center font-black text-brand-800 text-sm bg-brand-50/70">0.8125</td>
+              <td class="py-3 px-4 text-center">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black tracking-wide">
+                  <i class="fa-solid fa-check"></i> LOLOS SELEKSI
+                </span>
+              </td>
+            </tr>
+
+            <!-- Row 4-10 (Sample 4 shown) -->
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-3 px-4 text-center font-bold text-slate-600">4</td>
+              <td class="py-3 px-4">
+                <div class="font-bold text-slate-900">Anisa Rahmawati</div>
+                <div class="text-[10px] text-slate-400 font-mono">P-04 • ITS</div>
+              </td>
+              <td class="py-3 px-3 text-center">0.8200</td>
+              <td class="py-3 px-3 text-center">0.8000</td>
+              <td class="py-3 px-3 text-center">0.8000</td>
+              <td class="py-3 px-3 text-center">0.8500</td>
+              <td class="py-3 px-3 text-center">0.7500</td>
+              <td class="py-3 px-3 text-center">0.8000</td>
+              <td class="py-3 px-3 text-center">0.7000</td>
+              <td class="py-3 px-4 text-center font-black text-brand-800 text-sm bg-brand-50/70">0.7980</td>
+              <td class="py-3 px-4 text-center">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black tracking-wide">
+                  <i class="fa-solid fa-check"></i> LOLOS SELEKSI
+                </span>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-3 px-4 text-center font-bold text-slate-600">5</td>
+              <td class="py-3 px-4">
+                <div class="font-bold text-slate-900">Rizky Pratama</div>
+                <div class="text-[10px] text-slate-400 font-mono">P-05 • Unair</div>
+              </td>
+              <td class="py-3 px-3 text-center">0.8000</td>
+              <td class="py-3 px-3 text-center">0.7800</td>
+              <td class="py-3 px-3 text-center">0.8000</td>
+              <td class="py-3 px-3 text-center">0.8200</td>
+              <td class="py-3 px-3 text-center">0.7500</td>
+              <td class="py-3 px-3 text-center">0.7800</td>
+              <td class="py-3 px-3 text-center">0.7000</td>
+              <td class="py-3 px-4 text-center font-black text-brand-800 text-sm bg-brand-50/70">0.7850</td>
+              <td class="py-3 px-4 text-center">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black tracking-wide">
+                  <i class="fa-solid fa-check"></i> LOLOS SELEKSI
+                </span>
+              </td>
+            </tr>
+
+            <!-- Cutoff boundary indicator -->
+            <tr class="bg-rose-50/60 border-y-2 border-rose-300">
+              <td colspan="11" class="py-2 px-4 text-center text-xs font-bold text-rose-700">
+                <i class="fa-solid fa-scissors"></i> BATAS KUOTA KELULUSAN (MAKSIMAL 10 KANDIDAT TERBAIK)
+              </td>
+            </tr>
+
+            <!-- Rank 11 (Not Passed) -->
+            <tr class="bg-slate-50/30 opacity-75 hover:opacity-100 transition">
+              <td class="py-3 px-4 text-center font-bold text-slate-400">11</td>
+              <td class="py-3 px-4">
+                <div class="font-bold text-slate-600">Fajar Nugroho</div>
+                <div class="text-[10px] text-slate-400 font-mono">P-11 • Undip</div>
+              </td>
+              <td class="py-3 px-3 text-center">0.7000</td>
+              <td class="py-3 px-3 text-center">0.6800</td>
+              <td class="py-3 px-3 text-center">0.7000</td>
+              <td class="py-3 px-3 text-center">0.7200</td>
+              <td class="py-3 px-3 text-center">0.6500</td>
+              <td class="py-3 px-3 text-center">0.7000</td>
+              <td class="py-3 px-3 text-center">0.6500</td>
+              <td class="py-3 px-4 text-center font-bold text-slate-500 text-sm bg-slate-100">0.6890</td>
+              <td class="py-3 px-4 text-center">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">
+                  TIDAK LOLOS
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

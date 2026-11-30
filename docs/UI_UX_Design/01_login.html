@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Sistem Rekrutmen - PT Aigen Global Teknologi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#0f172a',
+            },
+            accent: {
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    /* Custom Scrollbar for Figma cleanliness */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+<div class="min-h-screen flex items-center justify-center p-4 lg:p-8 bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 relative overflow-hidden">
+  <!-- Background Glow & Grid Accent -->
+  <div class="absolute inset-0 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:24px_24px] opacity-15"></div>
+  <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-accent-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-10 border border-slate-100">
+    <!-- Left Hero Banner -->
+    <div class="lg:col-span-5 bg-gradient-to-br from-brand-900 to-brand-800 p-8 lg:p-12 text-white flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute inset-0 bg-blue-600/10 backdrop-blur-[2px]"></div>
+      <div class="relative z-10">
+        <div class="flex items-center space-x-3 mb-8">
+          <div class="w-11 h-11 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white font-black text-xl shadow-inner">
+            <i class="fa-solid fa-shapes text-brand-400"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-xl tracking-tight leading-none text-white">AIGEN GLOBAL</h1>
+            <p class="text-xs text-brand-200 tracking-wider font-medium">TEKNOLOGI REKRUTMEN</p>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-200 text-xs font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          SPK Metode SAW Terintegrasi
+        </div>
+        <h2 class="text-2xl lg:text-3xl font-extrabold leading-snug mb-3 text-white">
+          Sistem Seleksi Peserta Bootcamp IT
+        </h2>
+        <p class="text-brand-100/80 text-sm leading-relaxed mb-6 font-normal">
+          Platform terpadu evaluasi kandidat multikriteria dengan matriks normalisasi bobot keputusan presisi tinggi.
+        </p>
+
+        <!-- Feature Points -->
+        <div class="space-y-3 pt-2 border-t border-white/10 text-xs text-brand-100/90">
+          <div class="flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span>Role-Based Access Control (Admin & Penguji)</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span>Algoritma Simple Additive Weighting (SAW)</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span>Ekspor 5 Jenis Laporan Resmi & Sertifikasi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 pt-8 text-xs text-brand-200/70 border-t border-white/10 flex justify-between items-center">
+        <span>v2.4 Production Build</span>
+        <span>PT Aigen Global © 2026</span>
+      </div>
+    </div>
+
+    <!-- Right Form Section -->
+    <div class="lg:col-span-7 p-8 lg:p-12 flex flex-col justify-center bg-white">
+      <div class="max-w-md mx-auto w-full">
+        <div class="mb-8">
+          <h3 class="text-2xl font-bold text-slate-900 tracking-tight">Selamat Datang</h3>
+          <p class="text-slate-500 text-sm mt-1">Silakan masukkan kredensial akun untuk mengakses portal rekrutmen</p>
+        </div>
+
+        <form onsubmit="return false;" class="space-y-5">
+          <!-- Role Selector Tabs -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Hak Akses (Role)</label>
+            <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-xl border border-slate-200">
+              <button type="button" class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm border border-slate-200">
+                <i class="fa-solid fa-shield-halved text-brand-600"></i> Administrator
+              </button>
+              <button type="button" class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">
+                <i class="fa-solid fa-user-check text-slate-400"></i> Tim Penguji
+              </button>
+            </div>
+          </div>
+
+          <!-- Username Input -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username / Email</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                <i class="fa-regular fa-envelope"></i>
+              </span>
+              <input type="text" value="admin_hrd" placeholder="Masukkan username" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white text-slate-900 font-medium transition">
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Kata Sandi</label>
+              <a href="#" class="text-xs font-semibold text-brand-600 hover:text-brand-700">Lupa sandi?</a>
+            </div>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <input type="password" value="••••••••••••" class="w-full pl-10 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white text-slate-900 font-medium transition">
+              <button type="button" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600">
+                <i class="fa-regular fa-eye-slash text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember me -->
+          <div class="flex items-center justify-between text-xs text-slate-600">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded text-brand-600 border-slate-300 focus:ring-brand-500">
+              <span class="font-medium">Ingat perangkat ini (30 hari)</span>
+            </label>
+            <span class="text-emerald-600 font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-lock text-[10px]"></i> 256-bit SSL
+            </span>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="button" class="w-full py-3.5 px-4 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-bold rounded-xl shadow-lg shadow-brand-600/30 transition flex items-center justify-center gap-2 text-sm">
+            <span>Masuk ke Dashboard</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- Demo Accounts Pill Bar -->
+        <div class="mt-8 pt-6 border-t border-slate-100">
+          <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 text-center">Akses Cepat Pengujian Demo</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button class="py-2 px-3 border border-slate-200 hover:border-brand-300 bg-slate-50 hover:bg-brand-50/50 rounded-xl text-xs text-slate-700 font-medium transition flex items-center justify-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span>Demo Admin HRD</span>
+            </button>
+            <button class="py-2 px-3 border border-slate-200 hover:border-emerald-300 bg-slate-50 hover:bg-emerald-50/50 rounded-xl text-xs text-slate-700 font-medium transition flex items-center justify-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Demo Tim Penguji</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

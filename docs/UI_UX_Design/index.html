@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Showcase UI/UX - Rekrutmen PT Aigen Global Teknologi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Floating Navigation Switcher Bar -->
+  <header class="h-16 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-6 flex items-center justify-between shrink-0 sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-extrabold shadow-md">
+        <i class="fa-solid fa-shapes"></i>
+      </div>
+      <div>
+        <h1 class="text-sm font-bold text-white tracking-wide leading-none">UI/UX Showcase & Figma Import Kit</h1>
+        <p class="text-[10px] text-blue-400 font-semibold mt-0.5">PT Aigen Global Teknologi • Sistem SPK Rekrutmen SAW</p>
+      </div>
+    </div>
+
+    <!-- Screen Tabs Switcher -->
+    <div class="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1 gap-1">
+      <button onclick="switchScreen('01_login.html', this)" class="screen-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+        1. Login Multi-Role
+      </button>
+      <button onclick="switchScreen('02_dashboard_admin.html', this)" class="screen-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition">
+        2. Dashboard Admin
+      </button>
+      <button onclick="switchScreen('03_data_peserta.html', this)" class="screen-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+        3. Data Pelamar
+      </button>
+      <button onclick="switchScreen('04_penilaian_penguji.html', this)" class="screen-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+        4. Penilaian Penguji
+      </button>
+      <button onclick="switchScreen('05_hasil_ranking_saw.html', this)" class="screen-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+        5. Hasil Ranking SAW
+      </button>
+    </div>
+
+    <!-- Actions & Guide Button -->
+    <div class="flex items-center gap-2">
+      <button onclick="openInNewTab()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition flex items-center gap-2">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <span>Buka Layar Penuh</span>
+      </button>
+
+      <button onclick="toggleModal(true)" class="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-blue-500/25 transition flex items-center gap-2">
+        <i class="fa-brands fa-figma text-amber-300"></i>
+        <span>Panduan Import ke Figma</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive Live Preview Frame -->
+  <main class="flex-1 bg-slate-900 p-4 flex flex-col">
+    <div class="w-full flex-1 bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-800 flex flex-col">
+      <iframe id="preview-frame" src="02_dashboard_admin.html" class="w-full h-full border-0 flex-1"></iframe>
+    </div>
+  </main>
+
+  <!-- Figma Import Modal Guide -->
+  <div id="figma-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full p-8 shadow-2xl relative text-left">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-500 flex items-center justify-center text-white text-lg">
+            <i class="fa-brands fa-figma"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-lg text-white">Panduan Import ke Figma (1-Klik Anti Gagal)</h3>
+            <p class="text-xs text-slate-400">Cara mengubah file HTML ini langsung jadi layer & frame Figma asli</p>
+          </div>
+        </div>
+        <button onclick="toggleModal(false)" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="py-6 space-y-4 text-xs text-slate-300 leading-relaxed">
+        <div class="flex gap-4 p-4 rounded-2xl bg-slate-800/60 border border-slate-700/60 items-start">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0">1</div>
+          <div>
+            <strong class="text-white text-sm block mb-0.5">Buka Figma & Install Plugin "html.to.design"</strong>
+            <span>Di Figma temen lu, buka file baru. Klik kanan di kanvas &rarr; <strong>Plugins</strong> &rarr; cari <strong>html.to.design</strong> (gratis & resmi). Klik <strong>Run</strong>.</span>
+          </div>
+        </div>
+
+        <div class="flex gap-4 p-4 rounded-2xl bg-slate-800/60 border border-slate-700/60 items-start">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0">2</div>
+          <div>
+            <strong class="text-white text-sm block mb-0.5">Drag-and-Drop atau Paste File HTML</strong>
+            <span>Di plugin <em>html.to.design</em>, pilih tab <strong>File</strong> lalu drag file HTML dari folder ini (misal: <code>02_dashboard_admin.html</code>) ke dalam kotak plugin.</span>
+          </div>
+        </div>
+
+        <div class="flex gap-4 p-4 rounded-2xl bg-slate-800/60 border border-slate-700/60 items-start">
+          <div class="w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-bold flex items-center justify-center shrink-0">3</div>
+          <div>
+            <strong class="text-white text-sm block mb-0.5">Klik "Import" & Desain Jadi 100% Elemen Figma Asli!</strong>
+            <span>Semua teks, kartu, tombol, warna, dan auto-layout otomatis terbentuk rapi di kanvas Figma.</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200">
+          <strong class="block mb-1 text-amber-300"><i class="fa-solid fa-lightbulb"></i> Jawaban Soal Revisi:</strong>
+          <span>Nggak perlu import berulang-ulang! Begitu di-import sekali, temen lu bisa langsung klik dan edit teks, tombol, maupun warna langsung di Figma persis kayak desain Figma biasa.</span>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-800 flex justify-end">
+        <button onclick="toggleModal(false)" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl transition">
+          Saya Mengerti, Tutup Panduan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentFile = '02_dashboard_admin.html';
+
+    function switchScreen(fileName, btn) {
+      currentFile = fileName;
+      document.getElementById('preview-frame').src = fileName;
+      document.querySelectorAll('.screen-tab').forEach(el => {
+        el.className = 'screen-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+      });
+      btn.className = 'screen-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition';
+    }
+
+    function openInNewTab() {
+      window.open(currentFile, '_blank');
+    }
+
+    function toggleModal(show) {
+      const modal = document.getElementById('figma-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
